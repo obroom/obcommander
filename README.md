@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/logo.svg" width="96" alt="OB Commander logo">
+  <img src="assets/logo.svg" width="96" alt="ObCommander logo">
 </p>
 
-<h1 align="center">OB Commander</h1>
+<h1 align="center">ObCommander</h1>
 
 <p align="center">
   A fast, portable dual-pane file manager for Windows, in the spirit of Total Commander.
@@ -58,7 +58,7 @@ The [LICENSE](LICENSE) defines these terms precisely. Pricing at [obcommander.co
 
 ## AI agent skill
 
-`skills/obcmd-config` teaches an AI agent how to edit OB Commander's `config.toml` — colors, themes, fonts, columns,
+`skills/obcmd-config` teaches an AI agent how to edit ObCommander's `config.toml` — colors, themes, fonts, columns,
 shortcuts, toolbar, menus and more. It follows the open [Agent Skills](https://agentskills.io) format, so the same folder
 works in any agent that supports it.
 
@@ -87,8 +87,8 @@ An MCP server is planned and will be installable the same way.
 
 ## Translations
 
-The app ships in 9 languages: English, 简体中文, 繁體中文, Deutsch, Français, Español, Português (Brasil), Русский and 日本語.
-More languages, how to install them and how to add your own: see [`lang/`](lang). Pull requests with new or corrected translations are welcome.
+English and 简体中文 are built in; 24 more languages are downloaded inside the app (**Options > Language > Manage Languages…**).
+The full list, offline install and how to add your own: see [`lang/`](lang). Pull requests with new or corrected translations are welcome.
 
 ## Feedback
 
@@ -99,4 +99,4 @@ This repository holds releases, documentation and agent integrations; the source
 
 ## License
 
-OB Commander is proprietary software, free for personal and home use; see [LICENSE](LICENSE).
+ObCommander is proprietary software, free for personal and home use; see [LICENSE](LICENSE).

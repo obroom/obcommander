@@ -2,7 +2,9 @@
 
 Command names used below (`cmd = "..."`, `[keys]` entries) are listed in [commands.md](commands.md).
 
-## Columns (`columns`) — restart needed
+## Columns (`columns`)
+
+Applies on save (columns are rebuilt in place, existing widths kept). Also editable in **Options > Settings > File panels**.
 
 | `col` | Header (en / zh) | Default width | Meaning |
 |---|---|---|---|
@@ -57,7 +59,8 @@ quickview = ""            # "" = unbind
 ```
 
 Key names: `Ctrl`, `Shift`, `Alt` joined with `+`, and letters, digits, `F1`–`F24`, `Tab`, `Enter`, `Esc`, `Space`,
-`Ins`, `Del`, `Backspace`, `Left`, `Right`, `Up`, `Down`, `Home`, `End`, `PgUp`, `PgDn`, `Apps`, `` ` `` (or `Backtick`).
+`Ins`, `Del`, `Backspace`, `Left`, `Right`, `Up`, `Down`, `Home`, `End`, `PgUp`, `PgDn`, `Apps`, and the punctuation keys
+`` ` `` (or `Backtick`) `- = [ ] \ ; ' , . /` (US-layout positions). Users can also record keys in Options → Settings… → Shortcuts.
 
 A `[keys]` entry replaces that command's default keys. Defaults are in [commands.md](commands.md); the everyday ones:
 F2 rename · F3 view · F4 edit · **F5 refresh** · **F6 new file** · F7 new folder · F8 / Del delete ·
@@ -119,22 +122,22 @@ Other commands have no icon: a toolbar button falls back to its text, an address
 
 `[[menu]]`, `[[toolbar]]`, `[[crumb]]`, `[[context]]` and `[[context_bg]]` each **replace** the default completely.
 Items' `text` is optional (the command's own label is used); never write the shortcut into `text` — it is added from `[keys]`.
-Toggle items (tree, quick view, branch, checkboxes, tab lock…) get their check marks automatically.
+Toggle items (tree, quick view, branch, checkboxes, folders first, tab lock…) get their check marks automatically.
 
 ## Top menu (`[[menu]]`)
 
 Default structure (`-` = separator; *(sub)* = submenu; *pseudo* = special item described below):
 
 - **File (文件)**: newfile mkdir copy move - clip_cut clip_copy clip_paste rename multi_rename view edit delete
-  *(sub)* Copy Path [copy_name copy_dir copy_path copy_wsl - copy_all_names copy_all_paths] comment
+  *(sub)* Copy Path [copy_name copy_dir copy_path copy_wsl - copy_all_names copy_all_paths] comment pin
   - undo redo - pack extract *(sub)* Checksums [checksum - checksum_create checksum_verify]
   - dirsize_all search dup compare properties - quit
 - **Mark (标记)**: sel_toggle sel_all sel_invert - sel_pattern_add sel_pattern_sub
   - *(sub)* Keep in Each Group… [dup_keep_shortest dup_keep_oldest dup_keep_cursor]
 - **Commands (命令)**: back forward refresh *(sub)* Tabs [tab_new tab_close tab_reopen tab_lock - tab_prev tab_next tab_list]
   - path fav_toggle favorites - terminal *sftp* - *user_commands*
-- **View (视图)**: quickview - tree *tree_follow* - branch columns checkboxes - switch_panel swap *layout* - *theme*
-- **Options (配置)**: *language* - open_config
+- **View (视图)**: quickview - tree *tree_follow* - branch columns checkboxes dirs_first - switch_panel swap *layout* - *theme*
+- **Options (配置)**: *language* default_fm - plugins settings open_config (no default_fm in the Store build)
 - **Help (帮助)**: docs homepage feedback - check_update - license about
 
 Pseudo items (use as `cmd`): `layout` = Panel Layout submenu (1×1 single panel … 3×3), `theme` = light/dark,
@@ -166,9 +169,12 @@ Default: back forward refresh - tree branch columns search - delete. (Favorites 
 ```toml
 [[toolbar]]
 cmd = "tree"        # "-" = separator
-text = "Tree"       # tooltip; shown next to the icon when toolbar_text = true
+text = "Tree"       # optional; tooltip, shown next to the icon when toolbar_text = true. Omitted = the command's own label
 icon = "E90C"       # optional
+hide = true         # optional; hidden for now but keeps its place (also works in [[crumb]])
 ```
+**Options > Settings > Toolbar / Address bar buttons** edits these lists by drag and drop; after the first change the
+whole list is written here (later default buttons won't appear until "Reset this page").
 
 ## Address-bar buttons (`[[crumb]]`)
 
@@ -200,7 +206,7 @@ Same item format as `[[menu.items]]`, plus two pseudo commands for the Windows (
 
 Defaults:
 - On an item: clip_cut clip_copy clip_paste rename view edit delete - copy move - *(sub)* Copy Path
-  [copy_name copy_dir copy_path copy_wsl - copy_all_names copy_all_paths] comment pack extract - terminal properties - shell_more
+  [copy_name copy_dir copy_path copy_wsl - copy_all_names copy_all_paths] comment pin pack extract - terminal properties - shell_more
 - On empty space: newfile mkdir - clip_paste - refresh undo redo - terminal - shell_more
 
 Commands act on what was right-clicked: an unselected row alone, or the whole selection when a selected row was

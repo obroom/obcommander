@@ -1,13 +1,13 @@
 ---
 name: obcmd-config
-description: Configure the OB Commander (obcmd) file manager by editing its config.toml — colors, themes, fonts, columns, keyboard shortcuts, toolbar, menus, preview, search and more. Use when the user mentions obcmd, OB Commander or its config.toml, or asks to change how the file manager looks or behaves. 通过聊天配置 OB Commander (obcmd) 文件管理器 — 改配色/字体/列/快捷键/工具栏/菜单/预览/搜索等。用户提到 obcmd、OB Commander、"改一下文件管理器的配置"、config.toml 时使用。
+description: Configure the ObCommander (obcmd) file manager by editing its config.toml — colors, themes, fonts, columns, keyboard shortcuts, toolbar, menus, preview, search and more. Use when the user mentions obcmd, ObCommander or its config.toml, or asks to change how the file manager looks or behaves. 通过聊天配置 ObCommander (obcmd) 文件管理器 — 改配色/字体/列/快捷键/工具栏/菜单/预览/搜索等。用户提到 obcmd、ObCommander、"改一下文件管理器的配置"、config.toml 时使用。
 ---
 
-# Configuring OB Commander
+# Configuring ObCommander
 
-OB Commander (`obcmd.exe`) is a dual-pane file manager for Windows. It has no settings window:
-**everything lives in `config.toml` next to `obcmd.exe`** (it is portable). A saved change applies
-immediately (hot reload). The one exception is `columns`, which needs a restart.
+ObCommander (`obcmd.exe`) is a dual-pane file manager for Windows. **Everything lives in `config.toml`
+next to `obcmd.exe`** (it is portable); the common settings can also be changed in **Options > Settings…**,
+which edits the same file line by line. A saved change applies immediately (hot reload).
 
 Reply in the user's language. Menu names below are given in English and Chinese, e.g. **View > Theme (视图 > 主题)**;
 give both. If the user's UI is in another language, the menus are in the same places — describe the position
@@ -16,7 +16,7 @@ give both. If the user's UI is in another language, the menus are in the same pl
 ## Workflow
 
 1. **Find the file**: `config.toml` in the same folder as `obcmd.exe`. If you don't know where that is,
-   ask the user, or tell them to use **Options > Open config.toml (配置 > 打开配置文件)**.
+   ask the user, or tell them to use **Options > Open config.toml (选项 > 打开配置文件)**.
    No file = all defaults; just create it.
 2. **Read before you edit**: change only the keys the user asked about; keep every other line, comments included.
 3. **TOML rules that bite**:
@@ -29,7 +29,7 @@ give both. If the user's UI is in another language, the menus are in the same pl
      default entirely; it does not append. To add one item, copy the whole default and edit it.
 4. **A file that fails to parse is ignored** (the program keeps the last good settings), so the user just sees
    "nothing happened". After editing, check the TOML is valid.
-5. **Tell the user** it applies on save — except `columns`, which needs obcmd restarted.
+5. **Tell the user** it applies on save.
 
 ## Where to look
 
@@ -53,7 +53,7 @@ Read only the reference file you need:
 dialogs, previews). Don't build dark mode out of individual color keys: the bars, scrollbars and dialogs would
 stay light. The user can also switch in **View > Theme (视图 > 主题)**, which writes the same key.
 
-**Bigger text** — `font_size` (file list, tree, preview) and `ui_font_size` (toolbar, tabs, address bar, status bar), in points; `0` = system.
+**Bigger text** — `font_size` (file list, tree, preview) and `ui_font_size` (toolbar, tabs, address bar, status bar), in points; `0` = default 10 pt (or the system size if that is larger).
 
 **Total Commander keys** — copy and move have no default key (F5 is Refresh, F6 is New File). For TC habits:
 
@@ -65,7 +65,7 @@ refresh = "Ctrl+R"
 newfile = "Shift+F4"
 ```
 
-**Show more columns** — `columns` (restart needed); see references/sections.md for names and width limits:
+**Show more columns** — `columns` (also in Options > Settings > File panels); see references/sections.md for names and width limits:
 
 ```toml
 columns = [ { col = "name" }, { col = "ext" }, { col = "size" }, { col = "age" }, { col = "time" }, { col = "attrs" } ]

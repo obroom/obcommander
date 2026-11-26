@@ -36,6 +36,7 @@ Use these in `[keys]` (`name = "key"`) and as `cmd = "..."` in `[[menu]]`, `[[to
 | `branch` | Branch view: flatten subfolders / 分支视图 (平铺子目录) | Ctrl+B |
 | `columns` | Column view (Finder-style) / 分栏视图 | — |
 | `checkboxes` | Row checkboxes on/off / 行首复选框 | — |
+| `dirs_first` | Folders first on/off (off = mixed with files) / 文件夹排在前面 | — |
 
 ## Files
 
@@ -56,6 +57,7 @@ Use these in `[keys]` (`name = "key"`) and as `cmd = "..."` in `[[menu]]`, `[[to
 | `copy_all_names` / `copy_all_paths` | Copy all names / full paths in the folder / 目录内全部文件名 / 完整路径 | — |
 | `pack` / `extract` | Pack / extract archives / 打包 / 解压 | Alt+F5 / Alt+F6 |
 | `comment` | Edit comment / 编辑备注 | Ctrl+Shift+M |
+| `pin` | Pin to top / unpin (toggle) / 置顶 / 取消置顶 | Ctrl+Alt+Up |
 | `properties` | Properties / 属性 | Alt+Enter |
 | `context_menu` | Windows context menu / 系统右键菜单 | Shift+F10, Apps |
 | `terminal` | Open in terminal / 在终端中打开 | Ctrl+\` |

@@ -11,9 +11,9 @@ All apply on save. Colors are `"#RRGGBB"`; `""` = theme / system color.
 | `bg_color` | color | `""` | Background of the file list, folder tree and preview. `""` = theme, then system |
 | `text_color` | color | `""` | Text on that background. `""` = theme; if the theme has none, black or white by `bg_color` brightness. Gray text (cut rows, stale sizes) is mixed from these two automatically |
 | `font_name` | string | `""` | Font of the file list and tree. `""` = system message font. A monospace font here makes the whole list monospace |
-| `font_size` | int (pt) | `0` | File list, tree and preview text size. `0` = system. 14 or more switches to 32 px icons |
+| `font_size` | int (pt) | `0` | File list, tree and preview text size. `0` = 10 pt (or the system size if larger). 14 or more switches to 32 px icons |
 | `mono_font` | string | `""` | Monospace font for text previews and the remote "Mode" column. `""` = Consolas |
-| `ui_font_size` | int (pt) | `0` | Toolbar, drive bar, tabs, address bar, status bar. Row heights follow it |
+| `ui_font_size` | int (pt) | `0` | Toolbar, drive bar, tabs, address bar, status bar. `0` = 10 pt (or the system size if larger). Row heights follow it |
 | `active_color` | color | theme | Accent of the active panel (tab and drive button tint) |
 | `inactive_color` | color | theme | Same for inactive panels |
 | `border_color` | color | theme | Border around the active panel |
@@ -108,17 +108,24 @@ mtime_colors = ["#9C27B0", "#3F51B5", "#009688"]   # purple / indigo / teal
 | `layout_rows` / `layout_cols` | int | `1` / `2` | Panel grid, up to 4 × 4. Also **View > Panel Layout (视图 > 面板布局)** |
 | `drag_default` | string | `"copy"` | Plain drag & drop: `"copy"`, `"move"`, or `"auto"` (same drive moves, other drive copies). Ctrl = copy, Shift = move, Ctrl+Shift = shortcut, right-drag = menu always win. Dropping onto a folder in the same directory always moves |
 | `terminal` | string | `""` | Command for "Open in Terminal". `{dir}` = target folder (quoted automatically). `""` = Windows Terminal new window, or cmd without it. Examples: `"wt.exe -w 0 nt -d {dir}"` (new tab in the open WT window), `"pwsh.exe"` (fastest), `"cmd.exe"`. The program name must not contain spaces — use a name found on PATH |
+| `config_editor` | string | `""` | What **Options > Open config.toml (选项 > 打开配置文件)** opens the file with. `""` = the built-in editor (free edition too; saving applies at once). A program name or full path (`"code"`, `"notepad++.exe"`) = open with it, file path as the argument; if it fails to start, a message is shown and the built-in editor opens instead |
 | `time_format` | string | `""` | Time columns. `""` = ISO `2026-09-22 15:07:09` (sorts correctly). `"system"` = Windows regional format. Custom: `yyyy yy MM M dd d HH H hh h mm ss tt`, other characters are copied, e.g. `"dd.MM.yyyy HH:mm"` |
-| `language` | string | `""` | UI language as a language tag, e.g. `"en"`, `"zh-CN"`. The available ones are listed in **Options > Language (配置 > 语言)**, which also writes this key. `""` = Windows UI language; unknown values fall back to English |
+| `language` | string | `""` | UI language as a language tag, e.g. `"en"`, `"zh-CN"`. The available ones are listed in **Options > Language (选项 > 语言)**, which also writes this key. `""` = Windows UI language; unknown values fall back to English |
 | `close_action` | string | `""` = `"exit"` | What the window's × button does: `"exit"`, `"minimize"`, `"tray"`. Alt+F4 and **File > Exit (文件 > 退出)** always quit; with `"tray"` the tray icon's menu can quit too |
 | `autosave_seconds` | int | `10` | Save session and caches every N seconds (only if changed). `0` = only on exit |
 | `confirm_root_delete` | bool | `true` | Ask before deleting a first-level item of a drive or network share (`D:\code`, `C:\Windows`) |
 | `list_checkboxes` | bool | `false` | A checkbox at the start of each row; ticking = selecting (same as Space) |
+| `dirs_first` | bool | `true` | Folders sort before files; `false` = mixed, so an extracted `foo` sits next to `foo.zip` |
 | `sync_columns` | bool | `false` | Dragging a column width changes it in the other panels too |
 | `status_dir_items` | bool | `true` | Status bar shows how many folders/files the folder under the cursor contains (one level) |
+| `pin_divider` | bool | `true` | Draw a divider line between pinned items (Ctrl+Alt+Up) and the rest of the list |
+| `column_view_width` | int | `0` | Width of each column in the column view (`columns`), px; 0 = automatic (from the font size). Rounded so whole columns fill the panel |
 | `status_load_ms` | int | `200` | Show a folder's load time in the status bar only when slower than this. `0` = always |
 | `tree_follow` | string | `""` = `"collapse"` | How the folder tree follows the panel: `"collapse"` (expand to current, collapse others), `"expand"` (keep others open), `"select"` (highlight only if visible), `"off"`. Also **View > Tree Follows Panel (视图 > 目录树跟随)**. The old `tree_sync = false` means `"off"` when `tree_follow` is unset |
-| `drive_bar_extras` | string list | `["desktop"]` | Buttons after the drives on the drive bar, in order: `desktop`, `home`, `documents`, `downloads`, `pictures`, `recycle`, or any folder path (`%ENV%` variables work). Missing paths are hidden. Right-click the recycle button = empty the Recycle Bin |
+| `drive_bar_extras` | string list | `["desktop"]` | Old style (used only when there is no `[[drive_group]]`): buttons after the drives, before ★, in order: `desktop`, `home`, `documents`, `downloads`, `pictures`, `music`, `videos`, `recycle`, or any folder path (`%ENV%` variables work). Missing paths are hidden. Right-click the recycle button = empty the Recycle Bin |
+| `drive_display` | string | `""` = `"auto"` | Drive bar button style: `"auto"` (shrink step by step when it doesn't fit), `"icon"` (always compact: drive letters only, icons for the rest), `"full"` (always full names; what doesn't fit goes into »). Also in **Options > Settings > Drive bar** |
+| `[[drive_group]]` | table list | (none) | Drive bar groups, separated by lines. `items` = `"drives"` (all drives), `"wsl"` (WSL distributions), `"favorites"` (★), the built-in folder names above, or folder paths; `dropdown = true` collapses the group into one menu button. Unset = `[drives, wsl]` + `[drive_bar_extras…, favorites]`. Editable by drag and drop in **Options > Settings > Drive bar** |
+| `crumb_git` | string | `""` = `"auto"` | Git repository tag on the address bar inside a repository: `"auto"` (fit to the space: branch · URL → branch · repo name → branch → icon), `"branch"` (icon + branch), `"icon"` (icon only; hover shows the branch), `"off"` (hidden; the Git context menu still works). Old `true` / `false` still read as `"auto"` / `"off"`. Also in **Options > Settings > Address bar** |
 | `wsl_hide` | string list | `[]` | WSL distributions not shown, e.g. `["docker-desktop"]` |
 | `wsl_labels` | table | `{}` | Display names, e.g. `wsl_labels = { "Ubuntu-22.04" = "wsl" }` |
 | `branch_max_files` | int | `50000` | Branch view (Ctrl+B) refuses to flatten more files than this without asking |
@@ -140,7 +147,8 @@ mtime_colors = ["#9C27B0", "#3F51B5", "#009688"]   # purple / indigo / teal
 
 | Key | Default | Meaning |
 |---|---|---|
-| `dup_min_mb` | `10` | Find Duplicates only looks at files this big or larger. `0` = all sizes |
+| `dup_min_mb` | `10` | Size floor for Find Duplicates, applied only when there are many candidates (see next). `0` = all sizes |
+| `dup_min_from_count` | `1000` | Apply `dup_min_mb` only when more than this many files share a size. `0` = always. With ≥2 files selected, only those are compared and no floor applies |
 | `dup_confirm_gb` | `20.0` | Ask first when the candidates add up to more than this. `0` = never ask |
 | `checksum_confirm_mb` | `256` | Ask before checksumming a single file larger than this (MB, not GB). `0` = never ask |
 
@@ -149,7 +157,7 @@ mtime_colors = ["#9C27B0", "#3F51B5", "#009688"]   # purple / indigo / teal
 | Key | Default | Meaning |
 |---|---|---|
 | `preview_max_mb` | `10` | Other file types (thumbnails, binaries) above this aren't previewed |
-| `preview_image_max_mb` | `10` | Images |
+| `preview_image_max_mb` | `100` | Images. Over any of these limits, clicking the preview area still opens that one file |
 | `preview_text_max_mb` | `10` | Markdown / HTML / JSON rendering; larger files show as plain text. Plain text and code have no limit |
 | `preview_db_mem_mb` | `64` | SQLite databases up to this size are read into memory (the file isn't held open); larger ones are opened read-only in place. `0` = always in place |
 | `preview_handler` | `true` | Use the system's preview handlers for Office, RTF, `.msg` and similar (starts Office in the background). Off = thumbnail only |

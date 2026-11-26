@@ -56,6 +56,7 @@ SQLite:
 | `searches` | text (primary key) / used / hits / last | the search box; up to 500 kept, the ▾ menu shows 20 |
 | `dirsizes` | path / parent / bytes / mtime / used | measuring folders with Space; limited by `dirsize_db_max_mb` |
 | `comments` | path (primary key, case-insensitive) / parent / note / updated | Ctrl+Shift+M or right-click **Edit Comment (编辑备注)** |
+| `pins` | path (primary key, case-insensitive) / parent | Ctrl+Alt+Up or right-click **Pin to Top (置顶)** |
 
 Day-to-day use happens in the UI. For bulk changes, **quit obcmd first**, then use any SQLite client:
 
@@ -73,13 +74,17 @@ can be deleted.
 
 ## lang/*.toml
 
-The UI text. The built-in languages are embedded in the exe; files in the `lang/` folder next to it are added at
+The UI text. English and 简体中文 are embedded in the exe; files in the `lang/` folder next to it are added at
 startup and can add languages or override built-in text.
 
-- **Add a language**: start from `en.toml` in the `lang/` folder of https://github.com/obroom/obcommander (the
-  built-in languages are published there), rename it to a language tag (e.g. `ja-JP.toml`), translate the right-hand
+- **Download a language**: 24 more languages are downloaded from inside the app — **Options > Language > Manage
+  Languages… (选项 > 语言 > 管理语言…)** opens the Language page of the settings window (download / use / delete).
+  The download goes to `lang/<tag>.toml` next to obcmd.exe. Without a connection, the same file can be fetched in a
+  browser from `https://obcommander.com/lang/<obcmd version>/<tag>.toml` and dropped into that folder.
+- **Add a language**: start from `en.toml` in the `lang/` folder of https://github.com/obroom/obcommander,
+  rename it to a language tag (e.g. `ja-JP.toml`), translate the right-hand
   sides, put it in the `lang/` folder next to obcmd.exe, restart. Its first line `name = "…"` is the name shown in
-  **Options > Language (配置 > 语言)**. Missing keys fall back to English. Translations can be contributed there.
+  **Options > Language (选项 > 语言)**. Missing keys fall back to English. Translations can be contributed there.
 - **Change built-in text**: a file with the same name (e.g. `lang/en.toml`) overrides the built-in one key by key —
   it only needs the lines being changed.
 - `{name}`-style placeholders are filled in at runtime; they can move within a sentence but must stay.

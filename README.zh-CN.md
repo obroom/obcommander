@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/logo.svg" width="96" alt="OB Commander logo">
+  <img src="assets/logo.svg" width="96" alt="ObCommander logo">
 </p>
 
-<h1 align="center">OB Commander</h1>
+<h1 align="center">ObCommander</h1>
 
 <p align="center">
   Windows 上快速、便携的双栏文件管理器，Total Commander 那一路。
@@ -58,7 +58,7 @@
 
 ## AI skill
 
-`skills/obcmd-config` 教 AI 怎么改 OB Commander 的 `config.toml` —— 配色、主题、字体、列、快捷键、工具栏、菜单等。
+`skills/obcmd-config` 教 AI 怎么改 ObCommander 的 `config.toml` —— 配色、主题、字体、列、快捷键、工具栏、菜单等。
 它用的是开放的 [Agent Skills](https://agentskills.io) 格式，支持这个格式的 AI 工具都能直接用同一个文件夹。
 
 **Claude Code**
@@ -86,8 +86,8 @@ MCP 服务在计划中，以后用同样的方式安装。
 
 ## 翻译
 
-程序内置 9 门语言：English、简体中文、繁體中文、Deutsch、Français、Español、Português (Brasil)、Русский、日本語。
-更多语言、怎么安装、怎么自己加一门，见 [`lang/`](lang)。欢迎提 PR 贡献新语言或修正翻译。
+内置 English 和简体中文，其余 24 门在程序里「选项 > 语言 > 管理语言…」下载。
+完整列表、断网时怎么装、怎么自己加一门，见 [`lang/`](lang)。欢迎提 PR 贡献新语言或修正翻译。
 
 ## 反馈
 
@@ -98,4 +98,4 @@ MCP 服务在计划中，以后用同样的方式安装。
 
 ## 许可
 
-OB Commander 是专有软件，个人和家庭使用免费。详见 [LICENSE](LICENSE)。
+ObCommander 是专有软件，个人和家庭使用免费。详见 [LICENSE](LICENSE)。

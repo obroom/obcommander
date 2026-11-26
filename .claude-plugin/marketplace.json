@@ -5,7 +5,7 @@
     {
       "name": "obcmd",
       "source": "./",
-      "description": "Configure the OB Commander file manager by chatting (config.toml)."
+      "description": "Configure the ObCommander file manager by chatting (config.toml)."
     }
   ]
 }
