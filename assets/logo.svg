@@ -1,8 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256">
-  <rect x="8" y="8" width="48" height="48" rx="3" fill="#000000"/>
-  <g fill="#F7F7F7">
-    <rect x="10" y="10" width="44" height="10"/>
-    <rect x="10" y="22" width="21" height="32"/>
-    <rect x="33" y="22" width="21" height="32"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="9 9 110 110">
+<defs><linearGradient id="milk" x2="0" y2="1"><stop offset="0.0" stop-color="#00d0ff"/><stop offset="1.0" stop-color="#00b7ff"/></linearGradient><linearGradient id="deep" x2="0" y2="1"><stop offset="0.0" stop-color="#5d6dff"/><stop offset="1.0" stop-color="#282cb5"/></linearGradient><linearGradient id="mint" x2="0" y2="1"><stop offset="0.0" stop-color="#e1fffa"/><stop offset="1.0" stop-color="#92ebe9"/></linearGradient><clipPath id="m"><path d="M64 12C88 12 100 12 108 20C116 28 116 40 116 64C116 88 116 100 108 108C100 116 88 116 64 116C40 116 28 116 20 108C12 100 12 88 12 64C12 40 12 28 20 20C28 12 40 12 64 12Z" fill="white" /></clipPath></defs><g clip-path="url(#m)"><rect x="0" y="0" width="128" height="128" rx="0" fill="url(#milk)"/><path d="M64 0V128H128V0Z" fill="url(#mint)" /><path d="M10 26L52 34Q64 36 76 34L118 26L106 56Q97 75 77 64L64 57L51 64Q31 75 22 56Z" fill="url(#deep)" /><path d="M45 12H83L64 29Z" fill="#ffce29" /><path d="M42 46V53M85 46V53" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 82Q62 102 91 82" fill="none" stroke="#111e46" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
 </svg>
