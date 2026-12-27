@@ -135,7 +135,7 @@ Default structure (`-` = separator; *(sub)* = submenu; *pseudo* = special item d
 - **Mark (标记)**: sel_toggle sel_all sel_invert - sel_pattern_add sel_pattern_sub
   - *(sub)* Keep in Each Group… [dup_keep_shortest dup_keep_oldest dup_keep_cursor]
 - **Commands (命令)**: back forward refresh *(sub)* Tabs [tab_new tab_close tab_reopen tab_lock - tab_prev tab_next tab_list]
-  - path fav_toggle favorites - terminal *sftp* - *user_commands*
+  - path fav_toggle favorites palette - terminal *sftp* - *user_commands*
 - **View (视图)**: quickview - tree *tree_follow* - branch columns checkboxes dirs_first - switch_panel swap *layout* - *theme*
 - **Options (配置)**: *language* default_fm - plugins settings open_config (no default_fm in the Store build)
 - **Help (帮助)**: docs homepage feedback - check_update - license about
@@ -230,6 +230,7 @@ bound in `[keys]` or placed in `[[toolbar]]` / `[[menu]]` / `[[context]]` by its
 | `wait` | Wait for it to finish: failures show the error output, and `refresh` becomes possible |
 | `hide` | No console window (only with `wait = true`) |
 | `refresh` | Refresh the panel afterwards (only with `wait = true`) |
+| `types` | Only offer it for these items: extensions without the dot (case-insensitive), `"dir"` = folders, `"file"` = any file; every selected item must match. Otherwise it is left out of the right-click menu and greyed out in the menu bar / toolbar (its key does nothing). Default `[]` = no limit |
 
 Use `wait = true` for tools that finish (converters, packers). Long-running programs (editors, servers) need
 `wait = false`, or obcmd waits forever.

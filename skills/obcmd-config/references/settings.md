@@ -32,6 +32,7 @@ All apply on save. Colors are `"#RRGGBB"`; `""` = theme / system color.
 | `toolbar_icon_size` | int (px) | `0` | Toolbar icon size. `0` = automatic |
 | `drive_height` | int (px) | `0` | Drive bar row height. `0` = text height + 12 |
 | `preview_icon_size` | int (px) | `0` | Icons of the preview's small toolbar. `0` ≈ 24 px. Applies to newly opened previews |
+| `preview_md_width` | int (px) | `0` | Max width of the text in the Markdown preview; wider windows center it. `0` = fill the window. Applies to newly opened previews |
 | `marquee_fill` / `marquee_border` | color | `"#AACCEE"` | Rubber-band selection rectangle (drag on empty space) |
 | `tab_buttons` | bool | `true` | The `[+][◂][▸][▾]` buttons at the right of the tab bar. Without them: double-click the empty tab bar, or bind `tab_new` / `tab_scroll_left` / `tab_scroll_right` / `tab_list` |
 

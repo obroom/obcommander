@@ -8,7 +8,7 @@ Use these in `[keys]` (`name = "key"`) and as `cmd = "..."` in `[[menu]]`, `[[to
 | Command | Does (en / zh) | Default key |
 |---|---|---|
 | `switch_panel` | Switch active panel / 切换活动面板 | Tab |
-| `single` | Single-panel mode / 单窗模式 | Ctrl+Shift+P |
+| `single` | Single-panel mode / 单窗模式 | — |
 | `swap` | Swap panels / 交换面板 | Ctrl+U |
 | `layout_RxC` | Panel layout, e.g. `layout_2x2` (1–4 each) / 面板布局 | — |
 | `tab_new` / `tab_close` | New tab / close tab / 新建 / 关闭标签 | Ctrl+T / Ctrl+W |
@@ -28,6 +28,7 @@ Use these in `[keys]` (`name = "key"`) and as `cmd = "..."` in `[[menu]]`, `[[to
 | `refresh` | Refresh / 刷新 | F5 |
 | `favorites` | Favorites list / 收藏夹 | — (the ★ on the drive bar) |
 | `fav_toggle` | Bookmark current folder / 收藏当前目录 | Ctrl+D |
+| `palette` | Command palette: type to find a command or a favorite folder, or type a path to go there / 命令面板 | Ctrl+Shift+P |
 | `drive_a` … `drive_z` | Go to that drive (nothing if absent) / 跳到该盘 | — |
 | `desktop` | Go to the desktop / 桌面 | — |
 | `recycle_bin` | Open the Recycle Bin / 回收站 | — |
@@ -60,7 +61,7 @@ Use these in `[keys]` (`name = "key"`) and as `cmd = "..."` in `[[menu]]`, `[[to
 | `pin` | Pin to top / unpin (toggle) / 置顶 / 取消置顶 | Ctrl+Alt+Up |
 | `properties` | Properties / 属性 | Alt+Enter |
 | `context_menu` | Windows context menu / 系统右键菜单 | Shift+F10, Apps |
-| `terminal` | Open in terminal / 在终端中打开 | Ctrl+\` |
+| `terminal` | Open in terminal / 在终端中打开 | — |
 | `dirsize_all` | Calculate all folder sizes / 计算所有文件夹大小 | Alt+Shift+Enter |
 
 ## View, preview and tools
