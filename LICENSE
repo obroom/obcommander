@@ -4,7 +4,9 @@ Copyright (c) 2026 Obroom. All rights reserved.
 
 This agreement ("Agreement") governs ObCommander ("the Software"), distributed as binaries
 through https://obcommander.com and https://github.com/obroom/obcommander. The Software is
-proprietary and is licensed, not sold. Its source code is not published.
+proprietary and is licensed, not sold. Its source code is not published. ObGit, which
+ObCommander can download for you, is a separate program with its own agreement and is free
+for personal and commercial use.
 
 By downloading, installing or using the Software you accept this Agreement. If you do not
 accept it, do not use the Software.
