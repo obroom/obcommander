@@ -1,6 +1,6 @@
 {
   "name": "obcmd",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Configure the ObCommander file manager by chatting: colors, themes, fonts, columns, shortcuts, toolbar, menus, preview and search in config.toml.",
   "author": { "name": "Obroom", "url": "https://obcommander.com" },
   "homepage": "https://obcommander.com",

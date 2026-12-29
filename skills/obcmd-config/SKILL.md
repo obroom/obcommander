@@ -5,9 +5,17 @@ description: Configure the ObCommander (obcmd) file manager by editing its confi
 
 # Configuring ObCommander
 
-ObCommander (`obcmd.exe`) is a dual-pane file manager for Windows. **Everything lives in `config.toml`
-next to `obcmd.exe`** (it is portable); the common settings can also be changed in **Options > Settings…**,
-which edits the same file line by line. A saved change applies immediately (hot reload).
+ObCommander is a dual-pane file manager for Windows and macOS. **Everything lives in one `config.toml`**; the common
+settings can also be changed in the Settings window, which edits the same file line by line.
+
+| | Windows (`obcmd.exe`) | macOS (`ObCommander.app`) |
+|---|---|---|
+| `config.toml` is in | the folder of `obcmd.exe` (it is portable) | `~/Library/Application Support/ObCommander/` |
+| A saved change applies | immediately (hot reload) | after ObCommander is quit and opened again |
+| Settings window | **Options > Settings…** | **ObCommander > Settings…** |
+
+**On a Mac, read [references/macos.md](references/macos.md) first.** The rest of this skill describes Windows; that file
+lists what differs (keys, defaults, icons, custom commands, settings without effect).
 
 Reply in the user's language. Menu names below are given in English and Chinese, e.g. **View > Theme (视图 > 主题)**;
 give both. If the user's UI is in another language, the menus are in the same places — describe the position
@@ -15,7 +23,7 @@ give both. If the user's UI is in another language, the menus are in the same pl
 
 ## Workflow
 
-1. **Find the file**: `config.toml` in the same folder as `obcmd.exe`. If you don't know where that is,
+1. **Find the file**: see the table above. If you don't know where `obcmd.exe` is,
    ask the user, or tell them to use **Options > Open config.toml (选项 > 打开配置文件)**.
    No file = all defaults; just create it.
 2. **Read before you edit**: change only the keys the user asked about; keep every other line, comments included.
@@ -29,7 +37,7 @@ give both. If the user's UI is in another language, the menus are in the same pl
      default entirely; it does not append. To add one item, copy the whole default and edit it.
 4. **A file that fails to parse is ignored** (the program keeps the last good settings), so the user just sees
    "nothing happened". After editing, check the TOML is valid.
-5. **Tell the user** it applies on save.
+5. **Tell the user** it applies on save (Windows), or to quit and reopen ObCommander (macOS).
 
 ## Where to look
 
@@ -37,6 +45,7 @@ Read only the reference file you need:
 
 | The user wants to change… | Read |
 |---|---|
+| Anything, on a Mac | [references/macos.md](references/macos.md) first, then the file below |
 | Theme, dark mode, colors, fonts, sizes of bars and borders, row colors by modification time | [references/settings.md](references/settings.md) — Appearance |
 | Panel layout, drag & drop, terminal, time format, language, close button, auto-save, tree, drive bar | [references/settings.md](references/settings.md) — Behavior |
 | Folder sizes, duplicates, checksums, preview limits, Everything search, compare folders, favorites, SFTP, archives | [references/settings.md](references/settings.md) — Features |
@@ -75,7 +84,7 @@ columns = [ { col = "name" }, { col = "ext" }, { col = "size" }, { col = "age" }
 
 ## Not in config.toml
 
-| File (next to obcmd.exe) | Holds | Close obcmd before editing? |
+| File (next to config.toml) | Holds | Close obcmd before editing? |
 |---|---|---|
 | `obcmd.db` | favorites, search history, folder-size cache, comments | **yes** (SQLite, held open) |
 | `session.toml` | tabs, column widths and hidden columns, window position, panel split | **yes** (rewritten on exit) |

@@ -20,7 +20,7 @@
 
 - **文件操作能撤销 / 重做**（Ctrl+Z / Ctrl+Y，Mac 上 ⌘Z / ⇧⌘Z）—— 复制、移动、删除、重命名都能撤，多级。
   撤销删除是从回收站 / 废纸篓原路还原；Windows 上撤销记录跟资源管理器共用。
-- **文件夹大小** —— 一次算完列表里所有文件夹（Alt+Shift+Enter，Mac 上 ⌥⇧↩），再按大小排序。Windows 上按空格只算光标所在的那个。
+- **文件夹大小** —— 一次算完列表里所有文件夹（Alt+Shift+Enter，Mac 上 ⌥⇧↩），再按大小排序。按空格只算光标所在的那个。
   专业版会记住算过的结果，重启后还在。
 - **即时预览**（Ctrl+Q / F3，Mac 上 ⌘Y / F3）*（专业版）*—— 图片、文本代码、Markdown、PDF、Office 文档、SQLite 数据库等，
   F3 窗口里还是一个完整的文本编辑器。
@@ -29,8 +29,8 @@
 - **压缩包当文件夹逛** *（专业版）*—— zip、7z、rar、tar、iso 等像普通文件夹一样浏览。
 - **远程 SFTP 标签** —— 服务器上的文件像本地文件夹一样操作 *（专业版）*。
 - **快速搜索** —— Windows 上用 Everything，Mac 上用 Spotlight。还有标签页、目录树、批量重命名、校验和、自定义命令 *（专业版）*。
-- **配置就是一个文本文件** `config.toml`，保存即生效。Windows 上在便携的 exe 旁边，
-  Mac 上在 `~/Library/Application Support/ObCommander`。
+- **配置就是一个文本文件** `config.toml`。Windows 上在便携的 exe 旁边，保存即生效；
+  Mac 上在 `~/Library/Application Support/ObCommander`，在 ObCommander 里保存或重新打开后生效。
   装上 [AI skill](#ai-skill) 后，可以直接用聊天改配置。
 
 ## 下载

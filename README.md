@@ -20,7 +20,7 @@
 
 - **Undo / redo for file operations** (Ctrl+Z / Ctrl+Y, ⌘Z / ⇧⌘Z on Mac) — copy, move, delete and rename, several levels deep.
   Deletions are restored from the Recycle Bin or Trash. On Windows the undo history is shared with Explorer.
-- **Folder sizes** — size every folder in the list at once (Alt+Shift+Enter, ⌥⇧↩ on Mac) and sort by size. On Windows, Space sizes just one.
+- **Folder sizes** — size every folder in the list at once (Alt+Shift+Enter, ⌥⇧↩ on Mac) and sort by size. Space sizes just the one under the cursor.
   With Pro, sizes are remembered, so a folder you have measured stays measured after a restart.
 - **Instant previews** (Ctrl+Q / F3, ⌘Y / F3 on Mac) *(Pro)* — images, text and code, Markdown, PDF, Office documents, SQLite databases and more,
   with a full built-in text editor in the F3 window.
@@ -29,8 +29,8 @@
 - **Archives as folders** *(Pro)* — browse zip, 7z, rar, tar, iso and more like ordinary folders.
 - **Remote SFTP tabs** — work on servers as if they were local folders *(Pro)*.
 - **Fast search** — Everything on Windows, Spotlight on Mac. Plus tabs, a folder tree, batch rename, checksums, custom commands *(Pro)*.
-- **Settings in one text file**, `config.toml`, applied the moment you save. On Windows it sits next to the portable exe;
-  on Mac it is in `~/Library/Application Support/ObCommander`.
+- **Settings in one text file**, `config.toml`. On Windows it sits next to the portable exe and applies the moment you save;
+  on Mac it is in `~/Library/Application Support/ObCommander` and applies when you save it in ObCommander or reopen the app.
   An [AI agent skill](#ai-agent-skill) lets you change them by chatting.
 
 ## Download

@@ -1,4 +1,7 @@
-# Files next to obcmd.exe besides config.toml
+# Files next to config.toml
+
+On Windows they are in the folder of `obcmd.exe`, on a Mac in `~/Library/Application Support/ObCommander/`
+(what else differs there: [macos.md](macos.md)).
 
 When the user asks about these, don't look in `config.toml`.
 
